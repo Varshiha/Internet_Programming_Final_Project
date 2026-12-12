@@ -1,0 +1,43 @@
+<html>
+	<head>
+		<title>Bank - Profile</title>
+		<link rel="stylesheet" type="text/css" href="css/style.css">
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="scripts/shared.js"></script>
+    <script src="scripts/profile.js"></script>
+	</head>
+	<body>
+		<div class="wrapper">
+			<header>
+				<h1>R-V-BANK</h1>
+			</header>
+			<nav>
+				<ul>
+					<li><a href="profile.html" class="current">My Accounts</a></li>
+					<li><a href="transfer.html">Transfer</a></li>
+				</ul>
+			</nav>
+			<section>
+				<h2 id="welcome">Welcome</h2>
+				<h3>User Information</h3>
+				<p id="userId">User ID:</p>
+				<p id="username">Username:</p>
+				<h3>My Accounts</h3>
+				<table id="accountTable">
+					<thead>
+						<tr>
+							<th>Account ID</th>
+							<th>Account Type</th>
+							<th>Current Balance:</th>
+						</tr>
+					</thead>
+					<tbody id="accountBody"></tbody>
+				</table>
+				<a href="transfer.html">Make a Transfer</a>
+			</section>
+			<footer>
+				<p>R-V-Bank</p>
+			</footer>
+		</div>
+	</body>
+</html>
