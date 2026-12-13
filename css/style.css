@@ -72,3 +72,46 @@ footer {
     text-align: center;
     padding: 10px;
 }
+
+nav li{
+	display: inline;
+	margin: 30px 40px 30px 40px;
+}
+
+#logo{
+	width: 70px;
+	height: 70px;
+	align-self: left;
+}
+
+#info{
+	width: 300px;
+	height: 350px;
+	background-color: #F8C8D8;
+	align-self: right;
+	align-items: center;
+	align-content: center;
+	margin: 50px;
+}
+
+button {
+	width: 250px;
+	height: 30px;
+	text-align: center;
+	background-color: #22234A;
+	color: #F8C8D8;
+	align-self: center;
+}
+
+#buttons{
+ 	display: flex;
+ 	flex-direction: column;
+ 	justify-content: center;
+  	align-items: center; 
+
+}
+
+input{
+	width: 300px;
+	align-self: center;
+}
