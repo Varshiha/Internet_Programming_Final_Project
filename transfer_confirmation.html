@@ -6,7 +6,7 @@
     <script src="scripts/shared.js"></script>
     <script src="scripts/transfer_confirmation.js"></script>
 	</head>
-	<body>
+	<body class=" dashboard confirmation-page">
 		<div class="wrapper">
 			<header>
 				<h1>R-V-BANK</h1>
@@ -20,23 +20,27 @@
 			<section>
 				<h2>Transfer Confirmation</h2>
 			    <h3>Transfer Successful!</h3>
-
-			    <h3>From Account</h3>
-			    <p id="fromAccount"></p>
-			    <p id="fromType"></p>
-			    <p id="fromBalance"></p>
-
-			    <h3>To Account</h3>
-			    <p id="toAccount"></p>
-			    <p id="toType"></p>
-			    <p id="toBalance"></p>
-
+			    <div class="confirmationAccounts">
+			    	<div class="accountEach">
+			    		<h3>From Account</h3>
+					    <p id="fromAccount"></p>
+					    <p id="fromType"></p>
+					    <p id="fromBalance"></p>
+			    	</div>
+			    	<div class="accountEach">
+			    		<h3>To Account</h3>
+					    <p id="toAccount"></p>
+					    <p id="toType"></p>
+					    <p id="toBalance"></p>
+			    	</div>
+			    </div>
 			    <p id="confirmationCode"></p>
-
-			    <a href="profile.html">Return to My Accounts</a>
+			    <a href="profile.html" class="transferlink">&larr;   Return to My Accounts</a>
 			</section>
 			<footer>
-				<p>R-V-Bank</p>
+				<p class="footerName">R-V-BANK</p>
+				<p>Your security is our priority.</p>
+				<p>&copy; 2026 R-V-BANK. All rights reserved.</p>
 			</footer>
 		</div>
 	</body>
