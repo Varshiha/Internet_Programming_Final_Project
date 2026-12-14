@@ -44,7 +44,8 @@ function login(user_id, user_name, pswd){
 	var user = {};
 	user.user_id = user_id;
 	user.username = user_name;
-	user.password = pswd;
+	//user.password = pswd;
+	user.token = generateToken();
 	
 	var jsonString = JSON.stringify(user);
 	document.cookie = "user=" + jsonString;
@@ -58,6 +59,10 @@ function clearInputBoxes(){
 	document.querySelector("input[name='user_id']").value = "";
 	document.querySelector("input[name='user_name']").value = "";
 	document.querySelector("input[name='pswd']").value = "";
+}
+
+function generateToken(){
+	return Math.floor(Math.random() * 90000000) + 10000000;
 }
 
 
