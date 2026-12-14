@@ -1,0 +1,38 @@
+function getLoggedInUser(){
+	var cookies = document.cookie.split(";");
+
+	for(var i = 0; i < cookies.length; i++){
+		var cookie = cookies[i].trim();
+
+		if(cookie.startsWith("user=")){
+			try{
+				var user = JSON.parse(cookie.substring(5));
+
+				if(user == null || !user.user_id){
+					return null;
+				}
+
+				return user;
+			}catch(error){
+				return null;
+			}
+		}
+	}
+	return null;
+}
+
+function calculateBalance(openingBalance, transactions){
+	var balance = openingBalance;
+
+	for(var i = 0; i < transactions.length; i++){
+        var transaction = transactions[i];
+
+		if(transaction.transaction_type == "deposit"){
+            balance += transaction.amount;
+        }else if(transaction.transaction_type == "withdrawal"){
+            balance -= transaction.amount;
+        }
+    }
+
+    return balance;
+}
