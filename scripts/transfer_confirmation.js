@@ -15,6 +15,8 @@ function displayConfirmation(){
     var fromBalance = params.get("fromBalance");
     var toBalance = params.get("toBalance");
     var confirmationCode = params.get("confirmationCode");
+    var date = params.get("transferDate");
+    var description = params.get("description");
 
     if(!from || !to || !fromBalance ||!toBalance ||!confirmationCode){
     	window.location = "transfer.html"
@@ -26,7 +28,11 @@ function displayConfirmation(){
     $("#fromBalance").text("New Balance of : $" + fromBalance);
     $("#toBalance").text("New Balance of : $" + toBalance);
     $("#confirmationCode").text("Confirmation Code: " + confirmationCode);
-
+    $("#transferDate").text("Transfer Date: " + date);
+    if(description != null && description != ""){
+        $("#description").text("Description: " + description);
+    }
+    
     loadAccountTypes(user.user_id, from, to);
 }
 
