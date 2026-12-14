@@ -36,3 +36,20 @@ function calculateBalance(openingBalance, transactions){
 
     return balance;
 }
+
+function getUserById(user_id, callback) {
+	var url = "json/profile_" + user_id + ".json";
+
+	$.ajax({
+		method: "GET",
+		url: url,
+		dataType: "json"
+	})
+	.done(function (data) {
+		callback(data);
+	})
+	.fail(function () {
+		alert("User profile unavailable.");
+		callback(null);
+	});
+}
