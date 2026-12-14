@@ -8,7 +8,7 @@ function getLoggedInUser(){
 			try{
 				var user = JSON.parse(cookie.substring(5));
 
-				if(user == null || !user.user_id){
+				if(user == null || !user.user_id || !user.token){
 					return null;
 				}
 
