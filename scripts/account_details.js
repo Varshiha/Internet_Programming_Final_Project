@@ -1,8 +1,12 @@
+$(document).ready(function(){
+	loadPage();
+});
 
 function loadPage() {
 	var loggedIn = getLoggedInUser();
 	if (!loggedIn || !loggedIn.user_id) {
 		alert("No logged-in user found.");
+        window.location = "login.html";
 		return;
 	}
 
@@ -63,34 +67,54 @@ function loadTransactions(data) {
 
 	var sortOrder = $("select").val();
 
+	
 	var sortedTransactions = data.transactions.slice().sort(function (a, b) {
 		return b.transaction_date.localeCompare(a.transaction_date);
 	});
-	var newestSortedTransactions = sortedTransactions.slice(0, 20);
+
+	var newest20 = sortedTransactions.slice(0, 20);
+	var olderTransactions = sortedTransactions.slice(20);
+
+	// Balance before 20 new transactions
+	var baseBalance = calculateBalance(data.opening_balance, olderTransactions);
 
 	if (sortOrder === "oldest") {
-		newestSortedTransactions.sort(function (a, b) {
+		var ascending20 = newest20.slice().sort(function (a, b) {
 			return a.transaction_date.localeCompare(b.transaction_date);
 		});
-	} else {
-		newestSortedTransactions.sort(function (a, b) {
-			return b.transaction_date.localeCompare(a.transaction_date);
-		});
-	}
 
-	var runningBalance = Number(data.opening_balance);
+		var runningBalance = baseBalance;
 
-	for (var i = 0; i < newestSortedTransactions.length; i++) {
-		var t = newestSortedTransactions[i];
-		var amount = Number(t.amount);
+		for (var i = 0; i < ascending20.length; i++) {
+			var t = ascending20[i];
+			var amount = Number(t.amount);
 
-		if (t.transaction_type === "deposit") {
-			runningBalance += amount;
-		} else if (t.transaction_type === "withdrawal") {
-			runningBalance -= amount;
+			if (t.transaction_type === "deposit") {
+				runningBalance += amount;
+			} else if (t.transaction_type === "withdrawal") {
+				runningBalance -= amount;
+			}
+
+			tableBody.append(generateRow(t, runningBalance));
 		}
+	} 
 
-		tableBody.append(generateRow(t, runningBalance));
+	else {
+		
+		var runningBalance = calculateBalance(baseBalance, newest20);
+
+		for (var i = 0; i < newest20.length; i++) {
+			var t = newest20[i];
+			var amount = Number(t.amount);
+
+			tableBody.append(generateRow(t, runningBalance));
+
+			if (t.transaction_type === "deposit") {
+				runningBalance -= amount;
+			} else if (t.transaction_type === "withdrawal") {
+				runningBalance += amount;
+			}
+		}
 	}
 }
 
