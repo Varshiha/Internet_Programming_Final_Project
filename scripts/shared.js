@@ -53,3 +53,8 @@ function getUserById(user_id, callback) {
 		callback(null);
 	});
 }
+
+function logout(){
+	document.cookie = "user=; max-age=0";
+	window.location = "login.html";
+}
