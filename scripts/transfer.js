@@ -1,6 +1,8 @@
 var balances = {};
 $(document).ready(function(){
     loadProfile();
+    var today = new Date();
+    $("#transferDate").val(today.toLocaleDateString("en-CA"));
 
     $("#transferForm").submit(function(event){
         event.preventDefault();
@@ -74,6 +76,8 @@ function validateTransfer(){
     var from = $("#fromAccount").val();
     var to = $("#toAccount").val();
     var amount = parseFloat($("#amount").val());
+    var date = $("#transferDate").val();
+    var description = $("#description").val();
 
     if(from == null || to == null || from == "" || to == ""){
         alert("Please select both accounts");
@@ -99,10 +103,10 @@ function validateTransfer(){
         alert("Insufficient funds");
         return;
     }
-    calculateTransfer(from, to, amount);
+    calculateTransfer(from, to, amount, date, description);
 }
 
-function calculateTransfer(from, to, amount){
+function calculateTransfer(from, to, amount, date, description){
     balances[from] -= amount;
     balances[to] += amount;
     var confirmationCode = generateConfirmationCode();
@@ -112,7 +116,9 @@ function calculateTransfer(from, to, amount){
         "&toAccount=" + to +
         "&fromBalance=" + balances[from].toFixed(2) +
         "&toBalance=" + balances[to].toFixed(2) +
-        "&confirmationCode=" + confirmationCode;
+        "&confirmationCode=" + confirmationCode +
+        "&transferDate=" + date +
+        "&description=" + description;
 }
 
 function generateConfirmationCode(){

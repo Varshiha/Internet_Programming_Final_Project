@@ -6,7 +6,7 @@
     <script src="scripts/shared.js"></script>
     <script src="scripts/profile.js"></script>
 	</head>
-	<body>
+	<body class=" dashboard profile-page">
 		<div class="wrapper">
 			<header>
 				<h1>R-V-BANK</h1>
@@ -18,10 +18,15 @@
 				</ul>
 			</nav>
 			<section>
-				<h2 id="welcome">Welcome</h2>
-				<h3>User Information</h3>
-				<p id="userId">User ID:</p>
-				<p id="username">Username:</p>
+				<div class="welcome-card">
+					<h2 id="welcome">Welcome</h2>
+					<p>Here's an overview of your accounts.</p>
+					<div class="user-info">
+						<h3>User Information</h3>
+						<p id="userId">User ID:</p>
+						<p id="username">Username:</p>
+					</div>
+				</div>
 				<h3>My Accounts</h3>
 				<table id="accountTable">
 					<thead>
@@ -33,10 +38,17 @@
 					</thead>
 					<tbody id="accountBody"></tbody>
 				</table>
-				<a href="transfer.html">Make a Transfer</a>
+
+				<div class="profile-actions">
+					<a href="transfer.html" class="transferlink">Make a Transfer &rarr;</a>
+				</div>
+				
+
 			</section>
 			<footer>
-				<p>R-V-Bank</p>
+				<p class="footerName">R-V-BANK</p>
+				<p>Your security is our priority.</p>
+				<p>&copy; 2026 R-V-BANK. All rights reserved.</p>
 			</footer>
 		</div>
 	</body>

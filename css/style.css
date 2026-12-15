@@ -116,3 +116,218 @@ input{
 	align-self: center;
 }
 
+.dashboard{
+	font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+.dashboard .wrapper {
+	width: 1000px;
+	max-width: 95%;
+	margin: 30px auto;
+	border: none;
+	border-radius: 15px;
+	overflow: hidden;
+	box-shadow: 0px 5px 20px #D8D3DF;
+}
+
+.dashboard header{
+	padding: 30px;
+}
+
+.dashboard header h1{
+	font-size: 36px;
+	letter-spacing: 3px;
+}
+
+.dashboard header p {
+	color: #FFFFFF;
+	font-size: 14px;
+	margin: 8px 0px 0px 0px;
+}
+
+.dashboard nav {
+	padding: 18px;
+}
+
+.dashboard nav li {
+	margin: 0px 15px;
+}
+
+.dashboard nav a {
+	font-weight: bold;
+	padding: 10px 20px;
+	border-radius: 8px;
+}
+
+.dashboard nav a.current {
+	background-color: #22234A;
+	color: #F8C8D8;
+}
+
+.dashboard nav a:hover{
+	background-color: #E9E3FA;
+	color: #A72C59;
+}
+
+.dashboard section {
+	padding: 30px;
+}
+
+.welcome-card{
+	background-color: #E9E3FA;
+	padding: 25px;
+	border-radius: 12px;
+	margin-bottom: 30px;
+}
+
+.welcome-card h2{
+	margin-top: 0px;
+	font-size: 28px;
+	color:#22234A;
+}
+
+.user-info{
+	border-top: 1px solid #CC3CDF;
+	margin-top: 20px;
+	padding-top:10px;
+}
+
+.user-info p{
+	margin: 8px 0px;
+}
+
+.profile-page table {
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0px 2px 8px #E9E3FA;
+}
+
+.profile-page th{
+	background-color: #F8C8D8;
+}
+
+.profile-page th, .profile-page td{
+	border: none;
+	border-bottom: 1px solid #E9E3FA;
+	padding: 18px;
+}
+
+.profile-page td a:hover{
+	text-decoration: none;
+}
+
+.profile-page td:last-child{
+	font-weight: bold;	
+}
+
+.profile-page .profile-actions{
+	text-align: right;
+	margin-top: 25px;
+}
+
+.dashboard .transferlink{
+	display: inline-block;
+	background-color: #22234A;
+	color: #F8C8D8;
+	padding: 14px 25px;
+	border-radius: 8px;
+	text-decoration: none;
+	font-weight: bold;
+}
+
+.dashboard .transferlink:hover{
+	background-color: #A72C59;
+	color: white;
+}
+
+.dashboard footer{
+	background-color: #22234A;
+	padding: 20px;
+	color: #F8C8D8;
+}
+
+.dashboard footer p{
+	font-size: 12px;
+	margin: 6px 0px;
+}
+
+.dashboard .footerName{
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 2px;
+}
+
+.transfer-page #transferForm {
+	background-color: #E9E3FA;
+	max-width: 500px;
+	margin:30px auto;
+	padding:30px;
+	border-radius:12px;
+}
+
+.transfer-page label {
+	display: block;
+	font-weight: bold;
+	margin-bottom: 10px;
+}
+.transfer-page select, .transfer-page input{
+	width:100%;
+	padding: 12px;
+	border: 1px solid #CCC3DF;
+	border-radius: 8px;
+	background-color: white;
+	font-family: inherit;
+	font-size: 15px;
+	margin-bottom: 25px;
+}
+
+.transfer-buttons{
+	display:flex;
+	gap: 15px;
+}
+
+.transfer-buttons button{
+	border-radius: 10px;
+	width:50%;
+	height:45px;
+	border:none;
+	font-family: inherit;
+	font-weight:bold;
+	cursor: pointer;
+}
+
+.transfer-buttons button:hover{
+	background-color: #A72C59;
+	color: white;
+}
+
+.confirmationAccounts {
+	display:flex;
+	gap:20px;
+	margin:25px 0px;
+}
+
+.confirmation-page .accountEach {
+	background-color: #E9E3FA;
+	width:50%;
+	padding:25px;
+	border-radius: 12px;
+}
+
+.confirmation-page .accountEach h3{
+	margin-top: 0px;
+	color:#22234A;
+}
+
+.confirmation-page #confirmationCode{
+	background-color: #F8C8D8;
+	padding:25px;
+	border-radius: 10px;
+	text-align: center;
+	font-weight:bold;
+}
+
+
+
+
+
