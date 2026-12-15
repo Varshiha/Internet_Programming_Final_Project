@@ -22,7 +22,10 @@ function loadPage() {
 		})
 		.done(function (data) {
 			loadAccountDetails(fullUser, data);
-			// loadTransactions(data);
+			loadTransactions(data);
+			$("select").on("change", function () {
+				loadTransactions(data);
+			});
 		})
 		.fail(function () {
 			alert("Account and transaction details unavailable.");
@@ -50,28 +53,62 @@ function loadAccountDetails(user, data){
 	$("#account_balance").html("$" + Number(balance).toFixed(2));
 }
 
-function loadTransactions(data){
-	
+function loadTransactions(data) {
+	var tableBody = $("tbody");
+	tableBody.empty();
+
+	if (!data || !Array.isArray(data.transactions)) {
+		return;
+	}
+
+	var sortOrder = $("select").val();
+
+	var sortedTransactions = data.transactions.slice().sort(function (a, b) {
+		return b.transaction_date.localeCompare(a.transaction_date);
+	});
+	var newestSortedTransactions = sortedTransactions.slice(0, 20);
+
+	if (sortOrder === "oldest") {
+		newestSortedTransactions.sort(function (a, b) {
+			return a.transaction_date.localeCompare(b.transaction_date);
+		});
+	} else {
+		newestSortedTransactions.sort(function (a, b) {
+			return b.transaction_date.localeCompare(a.transaction_date);
+		});
+	}
+
+	var runningBalance = Number(data.opening_balance);
+
+	for (var i = 0; i < newestSortedTransactions.length; i++) {
+		var t = newestSortedTransactions[i];
+		var amount = Number(t.amount);
+
+		if (t.transaction_type === "deposit") {
+			runningBalance += amount;
+		} else if (t.transaction_type === "withdrawal") {
+			runningBalance -= amount;
+		}
+
+		tableBody.append(generateRow(t, runningBalance));
+	}
 }
 
-function generateRows(){
+function generateRow(transaction, updatedBalance){
+	var row = $("<tr/>");
+	row.append($("<td/>").html(transaction.transaction_date));
+	row.append($("<td/>").html(transaction.transaction_type));
+	row.append($("<td/>").html(transaction.description));
+	row.append($("<td/>").html("$" + Number(transaction.amount).toFixed(2)));
+	row.append($("<td/>").html("$" + Number(updatedBalance).toFixed(2)));
 
+	return row;
 }
 
 function getBankAccount(user, account_id) {
 
-	/*if (!user || !Array.isArray(user.bank_accounts)) {
+	if (!user || !Array.isArray(user.bank_accounts)) {
 		
-		return null;
-	}*/
-
-
-	if (!user ){
-		console.log("user is problem");
-		return null;
-	}
-	else if(!Array.isArray(user.bank_accounts)) {
-		console.log("bank_accounts is problem");
 		return null;
 	}
 
@@ -85,3 +122,5 @@ function getBankAccount(user, account_id) {
 
 	return null;
 }
+
+

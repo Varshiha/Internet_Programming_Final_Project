@@ -1,9 +1,9 @@
 <html>
 <head>
 	<title>Account Details</title>
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 	<script src="scripts/account_details.js"></script>
 	<script src="scripts/shared.js"></script>
-	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 	<link rel="stylesheet" type="text/css" href="css/style.css">
 </head>
@@ -22,20 +22,41 @@
 			</nav>
 
 		<section id="balance">
-
-			<h1 id="account_type"></h1>
-			<p id="account_id"></p> 
+			<article>
+				<h1 id="account_type"></h1>
+				<p id="account_id"></p> 
+			</article>
 			
-			<section>
+			<article>
 				<p>Available Balance</p>
 				<h2 id="account_balance"></h2>
-			</section>
-			
+			</article>
 		</section>
 
-		<section id="transactions">
-			
-		</section>
+		<div id="transactions">
+			<h1>Transaction History</h1>
+
+			<select id="sorting" required>
+				<option value="newest" selected>Newest First</option>
+				<option value="oldest">Oldest First</option>
+			</select>
+
+
+			<table  class="transactions_table">
+			<thead>
+		    <tr>
+				<th scope="col">Date</th>
+				<th scope="col">Type</th>
+				<th scope="col">Description</th>				
+				<th scope="col">Amount</th>
+				<th scope="col">Updated Balance</th>
+		    </tr>
+			</thead>
+			<tbody>
+
+			</tbody>
+		</table>
+		</div>
 
 	</div>
 
