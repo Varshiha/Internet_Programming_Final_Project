@@ -7,7 +7,7 @@
 
 	<link rel="stylesheet" type="text/css" href="css/style.css">
 </head>
-<body class=" dashboard profile-page">
+<body class="dashboard profile-page">
 	
 	<div class="wrapper">
 		<header>
@@ -15,49 +15,63 @@
 		</header>
 		
 			<nav>
-				<ul>
-					<li><a href="profile.html" class="current">My Accounts</a></li>
-					<li><a id="transferLink" href="transfer.html">Transfer</a></li>
-					<li class="logout"><a href="login.html" onclick="logout(); return false;">Logout</a></li>
-				</ul>
+			    <ul>
+			        <li><a href="profile.html" class="current">My Accounts</a></li>
+			        <li><a id="transferLink" href="transfer.html">Transfer</a></li>
+			        <li class="logout"><a href="login.html" onclick="logout(); return false;">Logout</a></li>
+			    </ul>
 			</nav>
-
-		<section id="balance">
-			<article>
-				<h1 id="account_type"></h1>
+		<section>
+	
+			<div class="welcome-card">
+				<h2 id="account_type"></h2>
 				<p id="account_id"></p> 
-			</article>
-			
-			<article>
-				<p>Available Balance</p>
-				<h2 id="account_balance"></h2>
-			</article>
+				
+				<div class="user-info">
+					<p>Available Balance</p>
+					<h2 id="account_balance"></h2>
+				</div>
+			</div>
+
+			<div id="transactions">
+				<h1>Transaction History</h1>
+
+				<!--<select id="sorting" required>
+					<option value="newest" selected>Newest First</option>
+					<option value="oldest">Oldest First</option>
+				</select>-->
+				<h3>Sort by Date</h3>
+				<div id="sorting">
+					<label for="fromDate">From</label>
+					<input type="date" id="fromDate">
+					<label for="toDate">To</label>
+					<input type="date" id="toDate"><br>
+					<button type="button" id="dateButton">Sort by Date</button>
+
+				</div>
+
+				<table  class="transactions_table">
+				<thead>
+			    <tr>
+					<th scope="col">Date</th>
+					<th scope="col">Type</th>
+					<th scope="col">Description</th>				
+					<th scope="col">Amount</th>
+					<th scope="col">Updated Balance</th>
+			    </tr>
+				</thead>
+				<tbody>
+
+				</tbody>
+			</table>
+			</div>
 		</section>
-
-		<div id="transactions">
-			<h1>Transaction History</h1>
-
-			<select id="sorting" required>
-				<option value="newest" selected>Newest First</option>
-				<option value="oldest">Oldest First</option>
-			</select>
-
-
-			<table  class="transactions_table">
-			<thead>
-		    <tr>
-				<th scope="col">Date</th>
-				<th scope="col">Type</th>
-				<th scope="col">Description</th>				
-				<th scope="col">Amount</th>
-				<th scope="col">Updated Balance</th>
-		    </tr>
-			</thead>
-			<tbody>
-
-			</tbody>
-		</table>
-		</div>
+		
+		<footer>
+				<p class="footerName">R-V-BANK</p>
+				<p>Your security is our priority.</p>
+				<p>&copy; 2026 R-V-BANK. All rights reserved.</p>
+		</footer>
 
 	</div>
 
