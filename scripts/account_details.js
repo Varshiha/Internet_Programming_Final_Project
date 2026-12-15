@@ -30,9 +30,9 @@ function loadPage() {
 		loadAccountDetails(fullUser, data);
 		loadTransactions(data);
 
-		$("select").on("change", function () {
+		/*$("select").on("change", function () {
 				loadTransactions(data);
-			});
+			});*/
 
 		});
 	});
@@ -43,7 +43,7 @@ function loadAccountDetails(user, data){
 	var account = getBankAccount(user, data.bank_account_id);
 
 	if (!account) {
-		$(".account_type").html("Unknown Account");
+		$("#account_type").html("Unknown Account");
 		$("#account_id").html(data.bank_account_id);
 		$("#account_balance").html("N/A");
 		return;

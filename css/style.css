@@ -1,30 +1,45 @@
+:root{
+    --dark-teal: #33717E;
+    --light-teal: #86C2CD;
+    --off-white: #FEFDFB;
+    --light-pink: #FFC6D9;
+    --dark-pink: #963B59;
+    --text: #22243A;
+    --border: #CCCCCC;
+}
+
 body {
-	background-color: #F7F5F2;
-	font-family: Arial, sans-serif;
-	color: #22243A;
+	background-color: var(--off-white);
+	font-family: Trebuchet MS, Arial, sans-serif;
+	color: var(--text);
 	margin: 0px;
 }
 
 .wrapper {
 	width: 1000px;
-	margin: 20px;
+	max-width: 95%;
+	margin: 30px auto;
 	background-color: white;
-	border: 1px solid #CCCCCC;
+	border-radius: 15px;
+	overflow: hidden;
+	box-shadow: 0px 5px 20px var(--border);
 }
 
 header {
-	background-color: #22234A;
-	color: #F8C8D8;
-	padding: 20px;
+	background-color: var(--dark-teal);
+	color: var(--off-white);
+	padding: 30px;
 }
 
 header h1 {
 	margin: 0px;
+	font-size: 36px;
+	letter-spacing:3px;
 }
 
 nav {
-	background-color: #F8C8D8;
-	padding: 15px;
+	background-color: var(--light-teal);
+	padding: 18px;
 }
 
 nav ul{
@@ -32,18 +47,36 @@ nav ul{
 	padding: 0px;
 }
 
-nav a {
-	color:#22234A;
-	text-decoration: none;
+nav li{
+	display: inline;
+	margin: 0px 15px;
 }
 
-nav a:hover, nav a.current {
-	color: #A72C59;
+nav a {
+	color:var(--text);
+	text-decoration: none;
+	font-weight: bold;
+	padding: 10px 20px;
+	border-radius: 8px;
+}
+
+nav a.current {
+	background-color: var(--dark-teal);
+	color: var(--off-white);
+}
+
+nav a:hover{
+	background-color: var(--light-pink);
+    color: var(--text);
+}
+
+nav li.logout{
+	float: right;
+	margin-right: 20px;
 }
 
 section {
-	padding: 15px;
-	min-height : 400px;
+	padding: 30px;
 }
 
 table {
@@ -52,30 +85,50 @@ table {
 	margin-bottom: 20px;
 }
 
-th, td {
-	border: 1px solid #CCCCCC;
-	padding: 12px;
-	text-align: left;
+th, td{
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
 }
 
-th {
-	background-color: #E9E3FA;
+th{
+    background-color: var(--light-pink);
 }
 
-a {
-	color: #A72C59;
+a{
+    color: var(--dark-pink);
 }
 
 footer {
-	background-color: #22243A;
-    color: white;
+	background-color: var(--dark-teal);
+    color: var(--off-white);
     text-align: center;
     padding: 10px;
 }
 
-nav li{
-	display: inline;
-	margin: 30px 40px 30px 40px;
+footer p{
+	font-size: 12px;
+	margin: 6px 0px;
+}
+
+.footerName{
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 2px;
+}
+
+button {
+	width: 250px;
+	height: 30px;
+	text-align: center;
+	background-color: var(--dark-teal);
+	color: var(--off-white);
+	font-family: inherit;
+}
+
+input{
+	width: 300px;
+	box-sizing: border-box;
 }
 
 #logo{
@@ -84,133 +137,104 @@ nav li{
 	align-self: left;
 }
 
-#info{
-	width: 300px;
-	height: 350px;
-	background-color: #F8C8D8;
-	align-self: right;
-	align-items: center;
-	align-content: center;
-	margin: 50px;
+.login-page #info{
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: var(--light-pink);
+    border-radius: 12px;
 }
 
-button {
-	width: 250px;
-	height: 30px;
-	text-align: center;
-	background-color: #22234A;
-	color: #F8C8D8;
-	align-self: center;
+.login-page #info h1{
+    text-align: center;
+    margin-top: 0px;
+    margin-bottom: 30px;
+    color: var(--dark-pink);
 }
 
-#buttons{
- 	display: flex;
- 	flex-direction: column;
- 	justify-content: center;
-  	align-items: center; 
-
+.login-page label{
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
 }
 
-input{
-	width: 300px;
-	align-self: center;
+.login-page input{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--off-white);
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 25px;
 }
 
-
-.dashboard{
-	font-family: "Trebuchet MS", Arial, sans-serif;
+.login-page button{
+    width: 100%;
+    height: 45px;
+	background-color: var(--dark-pink);
+    color: var(--off-white);
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.dashboard .wrapper {
-	width: 1000px;
-	max-width: 95%;
-	margin: 30px auto;
-	border: none;
-	border-radius: 15px;
-	overflow: hidden;
-	box-shadow: 0px 5px 20px #D8D3DF;
+.login-page .separator{
+    text-align: center;
+    margin: 15px 0px;
 }
 
-.dashboard header{
-	padding: 30px;
+.login-page #signUpBtn{
+    background-color: var(--light-pink);
+    color: var(--text);
 }
 
-.dashboard header h1{
-	font-size: 36px;
-	letter-spacing: 3px;
-}
-
-.dashboard header p {
-	color: #FFFFFF;
-	font-size: 14px;
-	margin: 8px 0px 0px 0px;
-}
-
-.dashboard nav {
-	padding: 18px;
-}
-
-.dashboard nav li {
-	margin: 0px 15px;
-}
-
-.dashboard nav a {
-	font-weight: bold;
-	padding: 10px 20px;
-	border-radius: 8px;
-}
-
-.dashboard nav a.current {
-	background-color: #22234A;
-	color: #F8C8D8;
-}
-
-.dashboard nav a:hover{
-	background-color: #E9E3FA;
-	color: #A72C59;
-}
-
-.dashboard section {
-	padding: 30px;
+.login-page button:hover, .login-page #signUpBtn:hover{
+    background-color: var(--dark-teal);
+    color: var(--off-white);
 }
 
 .welcome-card{
-	background-color: #E9E3FA;
-	padding: 25px;
-	border-radius: 12px;
-	margin-bottom: 30px;
+    background-color: var(--dark-pink);
+    color: var(--off-white);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
 }
 
 .welcome-card h2{
-	margin-top: 0px;
-	font-size: 28px;
-	color:#22234A;
+    margin-top: 0px;
+    font-size: 28px;
+    color: var(--off-white);
 }
 
 .user-info{
-	border-top: 1px solid #CC3CDF;
-	margin-top: 20px;
-	padding-top:10px;
+    border-top: 1px solid var(--light-pink);
+    margin-top: 20px;
+    padding-top: 10px;
 }
 
 .user-info p{
 	margin: 8px 0px;
 }
 
-.profile-page table {
-	border-radius: 10px;
-	overflow: hidden;
-	box-shadow: 0px 2px 8px #E9E3FA;
+.profile-page table{
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 2px 8px var(--border);
 }
 
 .profile-page th{
-	background-color: #F8C8D8;
+    background-color: var(--light-pink);
 }
 
 .profile-page th, .profile-page td{
-	border: none;
-	border-bottom: 1px solid #E9E3FA;
-	padding: 18px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 18px;
 }
 
 .profile-page td a:hover{
@@ -226,44 +250,28 @@ input{
 	margin-top: 25px;
 }
 
-.dashboard .transferlink{
-	display: inline-block;
-	background-color: #22234A;
-	color: #F8C8D8;
-	padding: 14px 25px;
-	border-radius: 8px;
-	text-decoration: none;
-	font-weight: bold;
+.transferlink{
+    display: inline-block;
+    background-color: var(--dark-pink);
+    color: var(--off-white);
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-.dashboard .transferlink:hover{
-	background-color: #A72C59;
-	color: white;
+.transferlink:hover{
+    background-color: var(--dark-teal);
+    color: var(--off-white);
 }
 
-.dashboard footer{
-	background-color: #22234A;
-	padding: 20px;
-	color: #F8C8D8;
-}
-
-.dashboard footer p{
-	font-size: 12px;
-	margin: 6px 0px;
-}
-
-.dashboard .footerName{
-	font-size: 12px;
-	font-weight: bold;
-	letter-spacing: 2px;
-}
-
-.transfer-page #transferForm {
-	background-color: #E9E3FA;
-	max-width: 500px;
-	margin:30px auto;
-	padding:30px;
-	border-radius:12px;
+.transfer-page #transferForm{
+    background-color: var(--light-pink);
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--light-teal);
 }
 
 .transfer-page label {
@@ -272,14 +280,15 @@ input{
 	margin-bottom: 10px;
 }
 .transfer-page select, .transfer-page input{
-	width:100%;
-	padding: 12px;
-	border: 1px solid #CCC3DF;
-	border-radius: 8px;
-	background-color: white;
-	font-family: inherit;
-	font-size: 15px;
-	margin-bottom: 25px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: white;
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 25px;
 }
 
 .transfer-buttons{
@@ -288,18 +297,21 @@ input{
 }
 
 .transfer-buttons button{
-	border-radius: 10px;
-	width:50%;
-	height:45px;
-	border:none;
-	font-family: inherit;
-	font-weight:bold;
-	cursor: pointer;
+    background-color: var(--dark-pink);
+    color: var(--off-white);
+    border-radius: 10px;
+    width: 50%;
+    height: 45px;
+    border: none;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
 }
 
+
 .transfer-buttons button:hover{
-	background-color: #A72C59;
-	color: white;
+    background-color: var(--dark-teal);
+    color: var(--off-white);
 }
 
 .confirmationAccounts {
@@ -308,39 +320,62 @@ input{
 	margin:25px 0px;
 }
 
-.confirmation-page .accountEach {
-	background-color: #E9E3FA;
-	width:50%;
-	padding:25px;
-	border-radius: 12px;
+.confirmation-page .accountEach{
+    background-color: var(--light-pink);
+    width: 50%;
+    padding: 25px;
+    border-radius: 12px;
 }
 
 .confirmation-page .accountEach h3{
-	margin-top: 0px;
-	color:#22234A;
+    margin-top: 0px;
+    color: var(--dark-pink);
 }
 
 .confirmation-page #confirmationCode{
-	background-color: #F8C8D8;
-	padding:25px;
-	border-radius: 10px;
-	text-align: center;
-	font-weight:bold;
-}
-
-.dashboard nav li.logout{
-	float: right;
-	margin-right: 20px;
+    background-color: var(--dark-pink);
+    color: var(--off-white);
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
 }
 
 #sorting{
-	width:100%;
-	padding: 12px;
-	border: 1px solid #CCC3DF;
-	border-radius: 8px;
-	background-color: white;
-	font-family: inherit;
-	font-size: 15px;
-	margin-bottom: 25px;
-	text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: var(--light-teal);
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+#sorting label{
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+#sorting input{
+    width: 200px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    margin: 5px 10px;
+}
+
+#sorting button{
+    background-color: var(--dark-pink);
+    color: var(--off-white);
+    border: none;
+    border-radius: 8px;
+    height: 40px;
+    margin-top: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#sorting button:hover{
+    background-color: var(--dark-teal);
 }

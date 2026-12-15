@@ -25,8 +25,8 @@ function displayConfirmation(){
 
     $("#fromAccount").text("Account ID: " + from);
     $("#toAccount").text("Account ID: " + to);
-    $("#fromBalance").text("New Balance of : $" + fromBalance);
-    $("#toBalance").text("New Balance of : $" + toBalance);
+    $("#fromBalance").text("New Balance : $" + fromBalance);
+    $("#toBalance").text("New Balance : $" + toBalance);
     $("#confirmationCode").text("Confirmation Code: " + confirmationCode);
     $("#transferDate").text("Transfer Date: " + date);
     if(description != null && description != ""){

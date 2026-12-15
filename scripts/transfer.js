@@ -140,7 +140,7 @@ function calculateTransfer(from, to, amount, date, description){
         "&toBalance=" + balances[to].toFixed(2) +
         "&confirmationCode=" + confirmationCode +
         "&transferDate=" + date +
-        "&description=" + description;
+        "&description=" + encodeURIComponent(description);
 }
 
 function generateConfirmationCode(){

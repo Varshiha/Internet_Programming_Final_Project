@@ -4,36 +4,31 @@
 	<link rel="stylesheet" type="text/css" href="css/style.css">
 	<title>Login</title>
 </head>
-<body class="dashboard profile-page">
+<body class="dashboard login-page">
 	<div class="wrapper">
 		<header>
 				<h1>R-V-BANK</h1>
 		</header>
 
 		<section id="info">
-			<h1>Sign In to Your Account</h2>
+			<h1>Sign In to Your Account</h1>
 
 			<label for="user_id">User ID</label>
-			<br>
 			<input type="text" name="user_id" id="user_id">
-			<br><br>
+			
 
 			<label for="user_name">Client card or username</label>
-			<br>
 			<input type="text" name="user_name" id="user_name">
-			<br><br>
+			
 
 			<label for="pswd">Password</label>
-			<br>
 			<input type="password" name="pswd" id="pswd">
-			<br><br>
+			
 
 			<div id="buttons">
 				<button type="submit" name="logInBtn" id="logInBtn" onclick="verifyUser()">Sign In</button>
-				<br>
-				<label style="color: #22234A;">---------------------- or ----------------------</label>
-				<br>
-				<button type="submit" name="signUpBtn" id="signUpBtn">Register for Online Banking</button>
+				<p class="separator">or</p>
+				<button type="button" name="signUpBtn" id="signUpBtn">Register for Online Banking</button>
 			</div>
 
 		</section>
