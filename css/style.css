@@ -332,3 +332,15 @@ input{
 	float: right;
 	margin-right: 20px;
 }
+
+#sorting{
+	width:100%;
+	padding: 12px;
+	border: 1px solid #CCC3DF;
+	border-radius: 8px;
+	background-color: white;
+	font-family: inherit;
+	font-size: 15px;
+	margin-bottom: 25px;
+	text-align: center;
+}

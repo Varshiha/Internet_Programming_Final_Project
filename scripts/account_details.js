@@ -42,7 +42,7 @@ function loadAccountDetails(user, data){
 	var account = getBankAccount(user, data.bank_account_id);
 
 	if (!account) {
-		$("#account_type").html("Unknown Account");
+		$(".account_type").html("Unknown Account");
 		$("#account_id").html(data.bank_account_id);
 		$("#account_balance").html("N/A");
 		return;
@@ -65,7 +65,7 @@ function loadTransactions(data) {
 		return;
 	}
 
-	var sortOrder = $("select").val();
+	//var sortOrder = $("select").val();
 
 	
 	var sortedTransactions = data.transactions.slice().sort(function (a, b) {
@@ -78,7 +78,7 @@ function loadTransactions(data) {
 	// Balance before 20 new transactions
 	var baseBalance = calculateBalance(data.opening_balance, olderTransactions);
 
-	if (sortOrder === "oldest") {
+	/*if (sortOrder === "oldest") {
 		var ascending20 = newest20.slice().sort(function (a, b) {
 			return a.transaction_date.localeCompare(b.transaction_date);
 		});
@@ -99,7 +99,7 @@ function loadTransactions(data) {
 		}
 	} 
 
-	else {
+	else {*/
 		
 		var runningBalance = calculateBalance(baseBalance, newest20);
 
@@ -115,7 +115,41 @@ function loadTransactions(data) {
 				runningBalance += amount;
 			}
 		}
-	}
+	//}
+
+	$("#dateButton").off("click").on("click", function () {
+		var fromDate = $("#fromDate").val();
+		var toDate = $("#toDate").val();
+
+		if (!fromDate || !toDate) {
+			alert("Dates must not be null");
+			return;
+		}
+		if (fromDate > toDate) {
+			alert("From date must be before To date");
+			return;
+		}
+
+		tableBody.empty();
+
+		var runningBalance = calculateBalance(data.opening_balance, sortedTransactions);
+
+		for (var i = 0; i < sortedTransactions.length; i++) {
+			var t = sortedTransactions[i];
+			var trDate = t.transaction_date;
+			var amount = Number(t.amount);
+
+			if (trDate >= fromDate && trDate <= toDate) {
+				tableBody.append(generateRow(t, runningBalance));
+			}
+
+			if (t.transaction_type === "deposit") {
+				runningBalance -= amount;
+			} else if (t.transaction_type === "withdrawal") {
+				runningBalance += amount;
+			}
+		}
+	});
 }
 
 function generateRow(transaction, updatedBalance){
@@ -146,5 +180,7 @@ function getBankAccount(user, account_id) {
 
 	return null;
 }
+
+
 
 
