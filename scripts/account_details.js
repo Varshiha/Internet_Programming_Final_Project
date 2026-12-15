@@ -12,27 +12,28 @@ function loadPage() {
 
 	var currentUrl = window.location.href;
 	var account_id = currentUrl.split("=")[1];
-	var url = "json/transactions_" + account_id + ".json";
 
 	getUserById(loggedIn.user_id, function (fullUser) {
 		if (!fullUser) {
 			return;
 		}
 
-		$.ajax({
-			method: "GET",
-			url: url,
-			dataType: "json"
-		})
-		.done(function (data) {
-			loadAccountDetails(fullUser, data);
-			loadTransactions(data);
-			$("select").on("change", function () {
+		if(!getBankAccount(fullUser, account_id)){
+			alert("Invalid account");
+			window.location = "profile.html";
+			return;
+		}
+	getTransactions(account_id, function(data){
+		if(data == null){
+			return;
+		}
+		loadAccountDetails(fullUser, data);
+		loadTransactions(data);
+
+		$("select").on("change", function () {
 				loadTransactions(data);
 			});
-		})
-		.fail(function () {
-			alert("Account and transaction details unavailable.");
+
 		});
 	});
 }
@@ -55,6 +56,7 @@ function loadAccountDetails(user, data){
 	$("#account_type").html(type + " Account");
 	$("#account_id").html(account.bank_account_id);
 	$("#account_balance").html("$" + Number(balance).toFixed(2));
+	$("#transferLink").attr("href", "transfer.html?account_id=" + account.bank_account_id);
 }
 
 function loadTransactions(data) {
@@ -122,7 +124,7 @@ function generateRow(transaction, updatedBalance){
 	var row = $("<tr/>");
 	row.append($("<td/>").html(transaction.transaction_date));
 	row.append($("<td/>").html(transaction.transaction_type));
-	row.append($("<td/>").html(transaction.description));
+	row.append($("<td/>").text(transaction.description));
 	row.append($("<td/>").html("$" + Number(transaction.amount).toFixed(2)));
 	row.append($("<td/>").html("$" + Number(updatedBalance).toFixed(2)));
 

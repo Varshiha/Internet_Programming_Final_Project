@@ -58,18 +58,14 @@ function displayAccounts(accounts){
 }
 
 function loadBalance(accountId, balanceCell){
-    var url = "json/transactions_" + accountId + ".json";
-    $.ajax({
-        method: "GET",
-        url: url,
-        dataType: "json"
-    })
-    .done(function(data){
+    getTransactions(accountId, function(data){
+        if(data == null){
+            balanceCell.html("Unavailable");
+            return;
+        }
         var balance = calculateBalance(data.opening_balance, data.transactions);
         balanceCell.html("$" + balance.toFixed(2));
-    })
-    .fail(function(){
-        balanceCell.html("Unavailable");
+
     });
 
 }

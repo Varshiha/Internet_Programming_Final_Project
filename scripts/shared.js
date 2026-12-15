@@ -58,3 +58,31 @@ function logout(){
 	document.cookie = "user=; max-age=0";
 	window.location = "login.html";
 }
+
+function saveTransactions(accountId, data){
+	var key = "transactions_" + accountId;
+	localStorage.setItem(key, JSON.stringify(data));
+}
+
+function getTransactions(accountId, callback){
+	var key = "transactions_" + accountId;
+	var storedTransactions = localStorage.getItem(key);
+	if(storedTransactions != null){
+		callback(JSON.parse(storedTransactions));
+		return;
+	}
+	var url = "json/transactions_" + accountId + ".json";
+
+	$.ajax({
+		method:"GET",
+		url: url,
+		dataType: "json"
+	}).done(function(data){
+		callback(data);
+	})
+	.fail(function(){
+		alert("Unable to load transactions");
+		callback(null);
+	});
+
+}

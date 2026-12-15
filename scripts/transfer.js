@@ -1,4 +1,5 @@
 var balances = {};
+var accountTransactions = {};
 $(document).ready(function(){
     loadProfile();
     var today = new Date();
@@ -47,19 +48,15 @@ function displayAccounts(accounts){
 }
 
 function loadBalance(accountId){
-    var url = "json/transactions_" + accountId + ".json";
-    $.ajax({
-        method: "GET",
-        url: url,
-        dataType: "json"
-    })
-    .done(function(data){
+    getTransactions(accountId, function(data){
+        if(data == null){
+            return;
+        }
+
+        accountTransactions[accountId] = data;
         var balance = calculateBalance(data.opening_balance, data.transactions);
         balances[accountId] = balance;
-        console.log(balances);
-    })
-    .fail(function(){
-        alert("Unable to load account balance");
+
     });
 }
 
@@ -107,6 +104,31 @@ function validateTransfer(){
 }
 
 function calculateTransfer(from, to, amount, date, description){
+    var withdrawal = {
+        transaction_id: "TXN" + Date.now() + "W",
+        transaction_date: date,
+        transaction_type: "withdrawal",
+        description: description,
+        amount: amount,
+        currency: accountTransactions[from].currency
+    };
+
+    var deposit = {
+        transaction_id: "TXN" + Date.now() + "D",
+        transaction_date: date,
+        transaction_type: "deposit",
+        description: description,
+        amount: amount,
+        currency: accountTransactions[to].currency
+    };
+
+    accountTransactions[from].transactions.push(withdrawal);
+    accountTransactions[to].transactions.push(deposit);
+
+    saveTransactions(from, accountTransactions[from]);
+    saveTransactions(to, accountTransactions[to]);
+
+
     balances[from] -= amount;
     balances[to] += amount;
     var confirmationCode = generateConfirmationCode();
